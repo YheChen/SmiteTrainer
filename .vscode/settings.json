@@ -1,0 +1,8 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^cd '/Users/yanzhenchen/Desktop/GitHub Projects/SmiteTrainer' && npx create-next-app@latest \\. --typescript --tailwind --eslint --app --src-dir false --import-alias '@/\\*' --use-npm --yes$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

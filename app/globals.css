@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+:root {
+  --font-title: var(--font-cinzel);
+  --font-body: var(--font-rajdhani);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(195, 148, 67, 0.22),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 78% 24%,
+      rgba(98, 149, 188, 0.14),
+      transparent 35%
+    ),
+    linear-gradient(180deg, #050811 0%, #070c17 45%, #080d18 100%);
+}
+
+.font-serif {
+  font-family: var(--font-title), serif;
+}
+
+.hp-transition {
+  transition: width 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-pop {
+  animation: modal-pop 220ms ease-out;
+}
+
+.league-livehud {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #675530;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1a2639 0%, #111826 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 203, 151, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.44);
+  overflow: hidden;
+}
+
+.league-livehud-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 170px 1fr 150px;
+  gap: 10px;
+  align-items: stretch;
+  padding: 8px 10px 6px;
+  background:
+    linear-gradient(180deg, rgba(54, 77, 112, 0.35) 0%, transparent 55%),
+    linear-gradient(180deg, #1e2b42 0%, #151f31 100%);
+}
+
+.league-player-panel {
+  border: 1px solid #6e5d38;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #2d3d5b 0%, #1a2538 100%);
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+}
+
+.league-portrait-ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  border: 2px solid #af8e4a;
+  background: radial-gradient(circle at 30% 30%, #4a5f88 0%, #1a253b 70%);
+  box-shadow: inset 0 1px 0 rgba(243, 226, 186, 0.35);
+}
+
+.league-portrait-core {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title), serif;
+  font-weight: 700;
+  color: #e9d7ab;
+}
+
+.league-level-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid #af8e4a;
+  background: #11192a;
+  color: #f5deaa;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.league-stat-lines {
+  display: grid;
+  gap: 6px;
+}
+
+.league-stat-line {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #96adcd 0%, #5f7698 65%, transparent 100%);
+  opacity: 0.65;
+}
+
+.league-center-panel {
+  border: 1px solid #6e5d38;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #2b3d5d 0%, #1b273b 100%);
+  padding: 6px 8px;
+}
+
+.league-abilities-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.league-ability-slot {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #8e7644;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2a3550 0%, #1a2334 100%);
+  color: #d8c79c;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.league-ability-slot-on {
+  box-shadow: inset 0 1px 0 rgba(238, 220, 167, 0.24);
+}
+
+.league-summoner-slot {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #9b824d;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2c3e5f 0%, #172135 100%);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.league-summoner-slot:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.league-summoner-slot-passive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.league-summoner-placeholder {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  color: #c7b58f;
+  opacity: 0.78;
+}
+
+.league-summoner-key {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #f2deaf;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.league-hp-plate {
+  margin-top: 6px;
+  border: 1px solid #71603a;
+  border-radius: 3px;
+  background: #101925;
+  padding: 2px 4px;
+}
+
+.league-hp-bar-wrap {
+  height: 12px;
+  border: 1px solid #2f5232;
+  background: #0f1713;
+  overflow: hidden;
+}
+
+.league-hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #18a527 0%, #35e03f 100%);
+  transition: width 120ms linear;
+}
+
+.league-hp-text {
+  margin-top: 1px;
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #d2e7b7;
+}
+
+.league-smite-meta {
+  margin-top: 4px;
+  display: flex;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #c8bb97;
+  text-transform: uppercase;
+}
+
+.league-items-panel {
+  border: 1px solid #6e5d38;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #2c3d5d 0%, #1b273a 100%);
+  padding: 6px;
+  display: grid;
+  gap: 6px;
+}
+
+.league-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.league-item-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #8e7644;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #28354d 0%, #141d2c 100%);
+}
+
+.league-gold-readout {
+  border: 1px solid #7b6438;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2c3d5b 0%, #202d43 100%);
+  color: #e9c56f;
+  text-align: right;
+  padding: 2px 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.league-livehud-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #5e4f2f;
+  background: linear-gradient(180deg, #152236 0%, #101927 100%);
+  padding: 6px 10px;
+}
+
+.league-cast-btn {
+  border: 1px solid #a3884e;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8c7035 0%, #695324 100%);
+  color: #fff1cb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 6px 10px;
+}
+
+.league-cast-btn:hover {
+  filter: brightness(1.08);
+}
+
+.league-cast-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.league-livehud-note {
+  font-size: 11px;
+  color: #9f967d;
+}
+
+@media (max-width: 1024px) {
+  .league-livehud-top {
+    grid-template-columns: 1fr;
+  }
+
+  .league-player-panel {
+    grid-template-columns: 64px 1fr;
+  }
+
+  .league-livehud-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.objective-float {
+  animation: objective-float 3.2s ease-in-out infinite;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes objective-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

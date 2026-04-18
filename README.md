@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smite Trainer
 
-## Getting Started
+A polished single-page League-inspired smite trainer built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- Random objective every round: Baron Nashor or Dragon
+- Random smite tier each round:
+  - 600 Smite
+  - 900 Unleashed Smite
+  - 1200 Primal Smite
+- Bursty, non-linear HP decay with higher tension near smite range
+- Smite by keyboard (`D` or `F`) or HUD button click
+- Round results:
+  - `Success`
+  - `Too Early`
+  - `Too Late`
+- Settings panel:
+  - Smite keybind (`D`/`F`)
+  - Difficulty (`Easy`/`Normal`/`Hard`)
+- Persistent local stats in `localStorage`:
+  - Total rounds
+  - Successful secures
+  - Success rate
+  - Reset stats action
+
+## Project Structure
+
+- `app/page.tsx` - main game state and gameplay loop
+- `components/ObjectiveArena.tsx` - objective display and health bar
+- `components/SmiteHud.tsx` - bottom summoner spell HUD
+- `components/ResultModal.tsx` - round result modal
+- `components/SettingsPanel.tsx` - keybind and difficulty settings
+- `components/StatsPanel.tsx` - local stats and reset action
+- `lib/game.ts` - random round generation and game math
+- `lib/types.ts` - app-wide TypeScript models
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Custom Art Assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app supports custom transparent PNG assets for a League-authentic look.
 
-## Learn More
+Add these files under `public/images/`:
 
-To learn more about Next.js, take a look at the following resources:
+- `baron.png` (Baron image with transparent background)
+- `dragon.png` (Dragon image with transparent background)
+- `hud-base.png` (full HUD frame/base texture overlay)
+- `hud-portrait.png` (left portrait image)
+- `flash.png` (flash icon)
+- `smite.png` (default smite icon)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Optional per-tier smite icons (auto-selected by round):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `smite-600.png`
+- `smite-900.png`
+- `smite-1200.png`
 
-## Deploy on Vercel
+If these files are missing, the app automatically falls back to built-in placeholder SVGs.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Important:
+Only use assets you have rights to use. This repository does not include Riot/LoL copyrighted artwork.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Production
+
+```bash
+npm run build
+npm run start
+```
